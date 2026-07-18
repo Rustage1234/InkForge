@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /Home
+Disallow: /Desk
+Disallow: /Projects
+Disallow: /Versions
+Disallow: /Engine
+Disallow: /Import
+Disallow: /Shop
+Disallow: /Dashboard
+Disallow: /Achievements
+Disallow: /WorldBuilding
+Disallow: /Challenges
+Disallow: /Inventory
+Disallow: /Publishing
+Disallow: /WriterProfile
+Disallow: /Community
+Disallow: /Admin
+Disallow: /Account
+
+Sitemap: https://inkforge.app/sitemap.xml

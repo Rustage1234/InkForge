@@ -1,0 +1,66 @@
+{
+  "name": "GlobalEvent",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "word_sprint",
+        "streak",
+        "session_count"
+      ],
+      "default": "word_sprint"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "target_value": {
+      "type": "number",
+      "default": 50000
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "creator_name": {
+      "type": "string"
+    },
+    "total_contributed": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name",
+    "event_type",
+    "start_date",
+    "end_date"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

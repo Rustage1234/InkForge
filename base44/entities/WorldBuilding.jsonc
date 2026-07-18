@@ -1,0 +1,91 @@
+{
+  "name": "WorldBuilding",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "geography": {
+      "type": "string"
+    },
+    "government": {
+      "type": "string"
+    },
+    "legal_system": {
+      "type": "string"
+    },
+    "economy": {
+      "type": "string"
+    },
+    "daily_life": {
+      "type": "string"
+    },
+    "food": {
+      "type": "string"
+    },
+    "clothing": {
+      "type": "string"
+    },
+    "weather_winter": {
+      "type": "string"
+    },
+    "religion": {
+      "type": "string"
+    },
+    "history_lore": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "technology_magic": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

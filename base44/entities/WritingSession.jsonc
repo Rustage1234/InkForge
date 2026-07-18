@@ -1,0 +1,89 @@
+{
+  "name": "WritingSession",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "words_written": {
+      "type": "number",
+      "default": 0
+    },
+    "duration_minutes": {
+      "type": "number",
+      "default": 0
+    },
+    "wpm": {
+      "type": "number",
+      "default": 0
+    },
+    "xp_earned": {
+      "type": "number",
+      "default": 0
+    },
+    "currency_earned": {
+      "type": "number",
+      "default": 0
+    },
+    "goal_met": {
+      "type": "boolean",
+      "default": false
+    },
+    "focused": {
+      "type": "boolean",
+      "default": true
+    },
+    "word_goal": {
+      "type": "number"
+    },
+    "session_duration_goal": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "name": "CritiqueExchange",
+  "type": "object",
+  "properties": {
+    "requester_name": {
+      "type": "string"
+    },
+    "requester_email": {
+      "type": "string",
+      "description": "Email of the writer who requested the critique \u2014 used to distinguish own requests from others'"
+    },
+    "requester_avatar": {
+      "type": "string"
+    },
+    "post_id": {
+      "type": "string"
+    },
+    "post_title": {
+      "type": "string"
+    },
+    "content_snapshot": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "string"
+    },
+    "genre_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "word_count": {
+      "type": "number",
+      "default": 0
+    },
+    "credits_offered": {
+      "type": "number",
+      "default": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "in_review",
+        "completed"
+      ],
+      "default": "open"
+    },
+    "reviewer_email": {
+      "type": "string"
+    },
+    "reviewer_name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "post_title",
+    "content_snapshot",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}",
+      "data.requester_email": "{{user.email}}"
+    },
+    "read": null,
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.reviewer_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

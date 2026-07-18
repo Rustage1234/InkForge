@@ -1,0 +1,63 @@
+{
+  "name": "IdeaVault",
+  "type": "object",
+  "properties": {
+    "idea_id": {
+      "type": "string",
+      "description": "The ID of the parent Idea"
+    },
+    "title": {
+      "type": "string",
+      "description": "Outline title"
+    },
+    "content": {
+      "type": "string",
+      "description": "Full outline content"
+    }
+  },
+  "required": [
+    "idea_id",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
